@@ -28,3 +28,10 @@ The line length is a parameter, but it is not arbitrary: Base64 is encoded in fo
 ### `wrapBase64(base64, lineLength = 76)`
 
 Returns `base64` with a CRLF inserted every `lineLength` characters. Throws `TypeError` if `base64` is not a string, `RangeError` if `lineLength` is not a positive integer, and `Error` if `base64` contains CR or LF.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
