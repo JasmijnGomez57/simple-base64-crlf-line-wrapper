@@ -1,6 +1,6 @@
 {
   "name": "simple-base64-crlf-line-wrapper",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Wraps Base64 output at 76 characters with CRLF for MIME.",
   "type": "module",
   "main": "src/index.js",
